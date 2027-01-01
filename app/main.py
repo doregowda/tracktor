@@ -190,6 +190,14 @@ def balance_summary():
     return {"yet_to_receive": f"{Decimal(total) / 100:.2f}"}
 
 
+@app.delete("/api/fares")
+def reset_sessions():
+    with database() as db:
+        cursor = db.execute("DELETE FROM fares")
+        deleted = cursor.rowcount
+    return {"deleted_sessions": deleted, "yet_to_receive": "0.00"}
+
+
 @app.post("/api/fares", status_code=201)
 def start_fare(data: FareInput):
     with database() as db:

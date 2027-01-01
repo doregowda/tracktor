@@ -15,6 +15,10 @@ Open http://127.0.0.1:8000. Enter a name, phone number and hourly rate, then sta
 
 Amounts are displayed in INR (₹). Fare is calculated from actual elapsed seconds and rounded to the nearest paise. The interface controls the most recent active session. API documentation is available at /docs.
 
+## Reset sessions
+
+Select **Reset sessions & balance** beside Yet to receive. The confirmation dialog warns that all sessions, including running sessions, and their payments and remarks will be permanently erased. Confirming resets Yet to receive to ₹0. Cancel leaves all data unchanged.
+
 ## Payments
 
 Ending a session opens a payment dialog. Enter the amount received and save it, or close the dialog and record it later from Recent sessions. Choose Save Permanently to lock the payment. A payment saved this way cannot be edited again.

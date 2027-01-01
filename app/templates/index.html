@@ -17,6 +17,7 @@
         <div class="receivable">
           <span class="receivable-label">Yet to receive</span>
           <strong id="yet-to-receive" aria-live="polite">—</strong>
+          <button id="reset-open" class="reset-link" type="button">Reset sessions &amp; balance</button>
         </div>
       </div>
       <p>Enter the customer details and hourly rate to begin calculating a fare.</p>
@@ -51,6 +52,17 @@
       <p id="empty" class="customer">No sessions yet.</p>
     </section>
   </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form id="reset-form">
+      <h2 id="reset-title">Reset all sessions?</h2>
+      <p>This permanently erases all previous sessions, payments, remarks and balances, including any running session. Yet to receive will reset to ₹0. This cannot be undone.</p>
+      <p id="reset-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="reset-cancel" type="button">Cancel</button>
+        <button id="reset-confirm" type="submit">Erase and reset</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="payment-dialog">
     <form id="payment-form">
       <h2>Record money received</h2>

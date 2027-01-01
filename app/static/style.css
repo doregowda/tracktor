@@ -26,3 +26,7 @@ textarea:focus{outline:2px solid #459c81;outline-offset:1px}
 #remarks-cancel{background:#e8f2ec;color:#146c55}
 #remarks-error{color:#a52e27;font-size:14px}
 @media(max-width:480px){.history-search{flex-direction:column;align-items:flex-end}.history-search input{width:100%}}
+.reset-link{background:transparent;color:#145b45;text-decoration:underline;font-size:12px;padding:4px 0}
+#reset-confirm{background:#a52e27;color:white}
+#reset-cancel{background:#e8f2ec;color:#146c55}
+#reset-error{color:#a52e27;font-size:14px}

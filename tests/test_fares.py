@@ -168,6 +168,30 @@ class FareTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             main.RemarksInput(remarks="x" * 1001)
 
+    def test_reset_erases_history_and_balance_including_active_sessions(self):
+        data = main.FareInput(name="Ada", phone="9876543210", hourly_rate="60")
+        with patch.object(main.time, "time", return_value=1000):
+            first = main.start_fare(data)
+        with patch.object(main.time, "time", return_value=4600):
+            main.end_fare(first["id"])
+        main.record_payment(first["id"], main.PaymentInput(money_received="20"))
+        main.edit_remarks(first["id"], main.RemarksInput(remarks="Pickup"))
+        active = main.start_fare(data)
+        self.assertEqual(main.balance_summary()["yet_to_receive"], "40.00")
+        self.assertEqual(main.reset_sessions(), {"deleted_sessions": 2, "yet_to_receive": "0.00"})
+        self.assertEqual(main.list_fares(), [])
+        self.assertEqual(main.list_fares("Pickup"), [])
+        self.assertEqual(main.balance_summary()["yet_to_receive"], "0.00")
+        self.assertEqual(main.reset_sessions()["deleted_sessions"], 0)
+        with self.assertRaises(HTTPException) as error:
+            main.end_fare(active["id"])
+        self.assertEqual(error.exception.status_code, 404)
+        with patch.object(main.time, "time", return_value=5000):
+            new = main.start_fare(data)
+            ended = main.end_fare(new["id"])
+        self.assertGreater(new["id"], active["id"])
+        self.assertEqual(ended["balance"], "0.00")
+
 
 if __name__ == "__main__":
     unittest.main()

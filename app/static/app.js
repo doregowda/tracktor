@@ -37,6 +37,7 @@ function render() {
   byId("customer").textContent = active ? active.name + " · " + money(active.hourly_rate) + "/hr" : fares.length ? "Last session · " + fares[0].name : "No active session";
   byId("start").disabled = Boolean(active) || busy;
   byId("end").disabled = !active || busy;
+  byId("reset-open").disabled = busy;
   for (const el of byId("fare-form").querySelectorAll("input")) el.disabled = Boolean(active) || busy;
   const tbody = byId("history");
   tbody.replaceChildren();
@@ -267,6 +268,42 @@ byId("end").addEventListener("click", async () => {
   if (active) {
     const ended = await mutate(() => request("/api/fares/" + active.id + "/end", {method:"POST"}));
     if (ended) openPayment(ended);
+  }
+});
+byId("reset-open").addEventListener("click", () => {
+  byId("reset-error").hidden = true;
+  byId("reset-dialog").showModal();
+});
+byId("reset-cancel").addEventListener("click", () => byId("reset-dialog").close());
+byId("reset-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (busy) return;
+  busy = true;
+  byId("reset-confirm").disabled = true;
+  byId("reset-cancel").disabled = true;
+  byId("reset-error").hidden = true;
+  render();
+  try {
+    await request("/api/fares", {method:"DELETE"});
+    ++searchVersion;
+    clearTimeout(searchTimer);
+    searchResults = [];
+    fares = [];
+    byId("session-search").value = "";
+    byId("fare-form").reset();
+    byId("yet-to-receive").textContent = money(0);
+    byId("reset-dialog").close();
+    await refresh();
+  } catch (error) {
+    if (byId("reset-dialog").open) {
+      byId("reset-error").textContent = error.message;
+      byId("reset-error").hidden = false;
+    } else showError(error);
+  } finally {
+    busy = false;
+    byId("reset-confirm").disabled = false;
+    byId("reset-cancel").disabled = false;
+    render();
   }
 });
 refresh().catch(showError);
