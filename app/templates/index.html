@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> TrackTor </title>
+  <link rel="stylesheet" href="/static/style.css?v={{ asset_versions['style.css'] }}">
+  <script src="/static/app.js?v={{ asset_versions['app.js'] }}" defer></script>
+</head>
+<body>
+  <header><div class="header-inner"><div class="brand"><span class="mark">F</span> TrackTor </div><span class="tag">SESSION CONSOLE</span></div></header>
+  <main>
+    <div class="intro">
+      <p class="eyebrow">FARE MANAGEMENT</p>
+      <div class="intro-heading">
+        <h1>Session timer</h1>
+        <div class="receivable">
+          <span class="receivable-label">Yet to receive</span>
+          <strong id="yet-to-receive" aria-live="polite">—</strong>
+        </div>
+      </div>
+      <p>Enter the customer details and hourly rate to begin calculating a fare.</p>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <h2>Customer details</h2>
+        <form id="fare-form">
+          <label for="name">Name</label><input id="name" name="name" placeholder="Customer name" maxlength="100" required>
+          <label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="9876543210" required>
+          <label for="rate">Fare per hour (INR)</label><input id="rate" name="rate" type="number" min="1000" max="1000000" step="100" placeholder="0" required>
+          <button id="start" type="submit">Start session</button>
+        </form>
+        <p id="error" role="alert" hidden></p>
+      </section>
+      <section class="card monitor">
+        <div class="monitor-top"><h2>Live meter</h2><span id="status" class="status">Idle</span></div>
+        <p class="meter-label">ELAPSED TIME</p><div id="timer" class="timer">00:00:00</div>
+        <div class="divider"></div>
+        <p class="meter-label">CURRENT FARE</p><div id="amount" class="amount">₹0</div>
+        <p id="customer" class="customer">No active session</p>
+        <button id="end" type="button" disabled>End session</button>
+      </section>
+    </div>
+    <section class="card history"><h2>Recent sessions</h2>
+      <div class="history-search">
+        <label for="session-search">Search sessions</label>
+        <input id="session-search" type="search" maxlength="200" placeholder="Search name, phone or remarks">
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Date &amp; time</th><th>Customer</th><th>Phone</th><th>Hourly rate</th><th>Duration</th><th>Fare</th><th>Status</th><th>Money received</th><th>Balance</th><th>Remarks</th></tr></thead><tbody id="history"></tbody></table></div>
+      <p class="customer">Each balance is recorded for that session using the phone’s previous balance. Later sessions do not change earlier balances. A negative balance indicates credit.</p>
+      <p id="empty" class="customer">No sessions yet.</p>
+    </section>
+  </main>
+  <dialog id="payment-dialog">
+    <form id="payment-form">
+      <h2>Record money received</h2>
+      <p id="payment-summary" class="customer"></p>
+      <label for="received">Money received (INR)</label>
+      <input id="received" type="number" min="0" max="1000000000" step="50" required>
+      <p class="customer">Saving permanently locks this payment amount.</p>
+      <p id="payment-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="payment-later" type="button">Close</button>
+        <button id="payment-save" type="submit">Save Permanently</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="duration-dialog">
+    <form id="duration-form">
+      <h2>Edit elapsed time</h2>
+      <p id="duration-summary" class="customer"></p>
+      <label for="edit-hours">Hours</label>
+      <input id="edit-hours" type="number" min="0" max="87600" step="1" required>
+      <label for="edit-minutes">Minutes</label>
+      <input id="edit-minutes" type="number" min="0" max="59" step="1" required>
+      <label for="edit-seconds">Seconds</label>
+      <input id="edit-seconds" type="number" min="0" max="59" step="1" required>
+      <p class="customer">Saving permanently locks the duration and recalculates this session’s fare and balance.</p>
+      <p id="duration-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="duration-cancel" type="button">Cancel</button>
+        <button id="duration-save" type="submit">Save Permanently</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="remarks-dialog">
+    <form id="remarks-form">
+      <h2>Session remarks</h2>
+      <p id="remarks-summary" class="customer"></p>
+      <label for="remarks-text">Remarks</label>
+      <textarea id="remarks-text" maxlength="1000" rows="4" placeholder="Add a note about this session"></textarea>
+      <p id="remarks-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="remarks-cancel" type="button">Cancel</button>
+        <button id="remarks-save" type="submit">Save remarks</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
