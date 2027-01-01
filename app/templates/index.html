@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title> TrackTor </title>
   <link rel="stylesheet" href="/static/style.css?v={{ asset_versions['style.css'] }}">
+  <script src="/static/local-sessions.js?v={{ asset_versions['local-sessions.js'] }}" defer></script>
   <script src="/static/app.js?v={{ asset_versions['app.js'] }}" defer></script>
 </head>
 <body>
@@ -21,6 +22,7 @@
         </div>
       </div>
       <p>Enter the customer details and hourly rate to begin calculating a fare.</p>
+      <p class="storage-note">Sessions are stored on this device in this app’s browser storage.</p>
     </div>
     <div class="grid">
       <section class="card">

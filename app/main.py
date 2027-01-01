@@ -148,7 +148,7 @@ def present_fare(row: sqlite3.Row, now: float | None = None) -> dict:
 def home(request: Request):
     asset_versions = {
         name: (BASE_DIR / "static" / name).stat().st_mtime_ns
-        for name in ("app.js", "style.css")
+        for name in ("app.js", "local-sessions.js", "style.css")
     }
     return templates.TemplateResponse(
         request=request, name="index.html", context={"asset_versions": asset_versions}

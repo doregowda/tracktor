@@ -95,17 +95,7 @@ function render() {
   tick();
 }
 async function request(url, options) {
-  const response = await fetch(url, options);
-  const data = await response.json();
-  if (!response.ok) {
-    let message = "Please check the entered values.";
-    if (typeof data.detail === "string") message = data.detail;
-    else if (Array.isArray(data.detail) && data.detail.length) {
-      message = data.detail.map(error => error.msg.replace(/^Value error, /, "")).join(" · ");
-    }
-    throw new Error(message);
-  }
-  return data;
+  return window.tracktorLocalRequest(url, options);
 }
 async function refresh() {
   const [recent, summary] = await Promise.all([
@@ -114,7 +104,7 @@ async function refresh() {
   ]);
   fares = recent;
   byId("yet-to-receive").textContent = money(Number(summary.yet_to_receive));
-  // Use the server's elapsed duration to align the live clock.
+  // Align the live clock with the stored session timestamp.
   const active = activeFare();
   if (active) offset = active.started_at + active.elapsed_seconds - Date.now()/1000;
   render();

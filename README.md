@@ -11,9 +11,19 @@ python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --reload
 ```
 
-Open http://127.0.0.1:8000. Enter a name, phone number and hourly rate, then start and end a session. The meter updates live. Completed sessions and active sessions are stored in `fares.sqlite3` and survive restarts.
+Open http://127.0.0.1:8000. Enter a name, phone number and hourly rate, then start and end a session. The meter updates live.
 
-Amounts are displayed in INR (₹). Fare is calculated from actual elapsed seconds and rounded to the nearest paise. The interface controls the most recent active session. API documentation is available at /docs.
+## Device-local sessions
+
+The web interface stores active and completed sessions, payments, remarks and balances in the browser's localStorage. Session operations run on the device and are not sent to the FastAPI server. Data persists across page reloads and app restarts while that browser/WebView storage remains available. Each device and origin has its own history. Clearing app/browser data or uninstalling the app may erase it.
+
+For an Android APK that loads this website in a WebView, the Android project must enable DOM storage (`WebSettings.setDomStorageEnabled(true)`) and use a persistent WebView profile. The Android project is not included here. The hosted page and its scripts still need to load from the website; fully offline startup requires packaging the web assets in the APK.
+
+Existing records in the server's `fares.sqlite3` are not automatically imported or synced. The original FastAPI session endpoints remain available at /docs for legacy use. Reset in the web interface erases only the current device's local history.
+
+Run the device storage tests with `node --test tests/local-sessions.test.cjs`.
+
+Amounts are displayed in INR (₹). Fare is calculated from actual elapsed seconds and rounded to the nearest paise.
 
 ## Reset sessions
 
