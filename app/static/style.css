@@ -31,3 +31,4 @@ textarea:focus{outline:2px solid #459c81;outline-offset:1px}
 #reset-cancel{background:#e8f2ec;color:#146c55}
 #reset-error{color:#a52e27;font-size:14px}
 .storage-note{font-size:13px;color:#5e7068}
+#choose-contact{background:#e8f2ec;color:#146c55;justify-self:start;padding:8px 12px;font-size:14px}

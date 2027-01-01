@@ -39,6 +39,7 @@ function render() {
   byId("end").disabled = !active || busy;
   byId("reset-open").disabled = busy;
   for (const el of byId("fare-form").querySelectorAll("input")) el.disabled = Boolean(active) || busy;
+  byId("choose-contact").disabled = Boolean(active) || busy;
   const tbody = byId("history");
   tbody.replaceChildren();
   const visibleFares = searchQuery() ? searchResults : fares;
@@ -94,6 +95,18 @@ function render() {
   byId("empty").hidden = visibleFares.length > 0;
   tick();
 }
+// The Android app exposes the system contact picker when available.
+if (window.TrackTorContacts && typeof window.TrackTorContacts.pickPhone === "function") {
+  byId("choose-contact").hidden = false;
+  byId("choose-contact").addEventListener("click", () => window.TrackTorContacts.pickPhone());
+}
+window.tracktorContactSelected = (name, phone) => {
+  const digits = String(phone || "").replace(/\D/g, "");
+  if (!digits) return;
+  // TrackTor currently accepts ten-digit phone numbers.
+  byId("phone").value = digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
+  if (!byId("name").value.trim() && name) byId("name").value = name;
+};
 async function request(url, options) {
   return window.tracktorLocalRequest(url, options);
 }

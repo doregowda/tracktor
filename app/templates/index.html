@@ -30,6 +30,7 @@
         <form id="fare-form">
           <label for="name">Name</label><input id="name" name="name" placeholder="Customer name" maxlength="100" required>
           <label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="9876543210" required>
+          <button id="choose-contact" type="button" hidden>Choose from contacts</button>
           <label for="rate">Fare per hour (INR)</label><input id="rate" name="rate" type="number" min="1000" max="1000000" step="100" placeholder="0" required>
           <button id="start" type="submit">Start session</button>
         </form>
