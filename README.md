@@ -1,4 +1,4 @@
-# Fare Timer
+# TrackTor
 
 A FastAPI web app for timing customer sessions and calculating fares from an hourly rate.
 
